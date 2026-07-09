@@ -1,11 +1,41 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { LayoutDashboard, BookOpen, Video, Code, MessageSquare, Award, Calendar, Search, Sun, Moon, LogOut } from 'lucide-react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 export default function DashboardLayout({ children, currentTab, setCurrentTab }: { children: React.ReactNode, currentTab: string, setCurrentTab: (tab: string) => void }) {
   const [darkMode, setDarkMode] = useState(true);
-  const location = useLocation();
   const navigate = useNavigate();
+
+  const [userName, setUserName] = useState('User');
+  const [userInitial, setUserInitial] = useState('U');
+  const [streak, setStreak] = useState(0);
+
+  useEffect(() => {
+    const savedUser = localStorage.getItem('user');
+    if (savedUser) {
+      try {
+        const u = JSON.parse(savedUser);
+        if (u.name) {
+          setUserName(u.name);
+          setUserInitial(u.name.charAt(0).toUpperCase());
+        }
+      } catch (e) {}
+    }
+
+    const fetchStreak = async () => {
+      try {
+        const token = localStorage.getItem('token');
+        const response = await fetch('http://localhost:5000/api/user/dashboard', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const data = await response.json();
+        if (data.streak !== undefined) {
+          setStreak(data.streak);
+        }
+      } catch (e) {}
+    };
+    fetchStreak();
+  }, [currentTab]);
 
   const handleLogout = () => {
     localStorage.removeItem('token');
@@ -29,8 +59,8 @@ export default function DashboardLayout({ children, currentTab, setCurrentTab }:
       <aside className="w-64 border-r border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 backdrop-blur-md p-6 flex flex-col justify-between">
         <div>
           <div className="flex items-center gap-3 mb-8">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-violet-500 to-fuchsia-500 flex items-center justify-center font-bold text-white">L</div>
-            <span className="font-bold text-xl tracking-tight bg-gradient-to-r from-violet-500 to-fuchsia-500 bg-clip-text text-transparent">Learnova AI</span>
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-teal-500 to-cyan-500 flex items-center justify-center font-bold text-white">L</div>
+            <span className="font-bold text-xl tracking-tight bg-gradient-to-r from-teal-500 to-cyan-500 bg-clip-text text-transparent">Learnova AI</span>
           </div>
 
           <nav className="space-y-2">
@@ -43,8 +73,8 @@ export default function DashboardLayout({ children, currentTab, setCurrentTab }:
                   onClick={() => setCurrentTab(item.id)}
                   className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 w-full text-left ${
                     isActive 
-                      ? 'bg-violet-600 text-white shadow-lg shadow-violet-600/20' 
-                      : 'hover:bg-slate-100 dark:hover:bg-slate-900/50 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                      ? 'bg-teal-600 text-white shadow-lg shadow-teal-600/20' 
+                      : 'hover:bg-slate-100 dark:hover:bg-slate-900/50 text-slate-500 dark:text-slate-400 hover:text-teal-500 dark:hover:text-teal-400'
                   }`}
                 >
                   <Icon className="w-5 h-5" />
@@ -57,7 +87,7 @@ export default function DashboardLayout({ children, currentTab, setCurrentTab }:
 
         <div className="space-y-2">
           <button onClick={() => setDarkMode(!darkMode)} className="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 w-full transition-colors">
-            {darkMode ? <Sun className="w-5 h-5 text-amber-400" /> : <Moon className="w-5 h-5 text-indigo-500" />}
+            {darkMode ? <Sun className="w-5 h-5 text-amber-400" /> : <Moon className="w-5 h-5 text-teal-500" />}
             <span className="text-sm font-medium">{darkMode ? 'Light Mode' : 'Dark Mode'}</span>
           </button>
           <button onClick={handleLogout} className="flex items-center gap-3 p-3 rounded-xl hover:bg-red-500/10 text-red-500 w-full transition-colors">
@@ -78,11 +108,11 @@ export default function DashboardLayout({ children, currentTab, setCurrentTab }:
           
           <div className="flex items-center gap-4">
             <div className="text-right hidden sm:block">
-              <div className="font-semibold text-sm">Varsha</div>
-              <div className="text-xs text-slate-400">Streak: 🔥 5 Days</div>
+              <div className="font-semibold text-sm">{userName}</div>
+              <div className="text-xs text-slate-400">Streak: 🔥 {streak} {streak === 1 ? 'Day' : 'Days'}</div>
             </div>
-            <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-violet-500 to-fuchsia-500 p-0.5">
-              <div className="w-full h-full bg-slate-950 rounded-full flex items-center justify-center text-xs font-bold text-white">V</div>
+            <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-teal-500 to-cyan-500 p-0.5">
+              <div className="w-full h-full bg-slate-950 rounded-full flex items-center justify-center text-xs font-bold text-white">{userInitial}</div>
             </div>
           </div>
         </header>

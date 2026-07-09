@@ -1,17 +1,12 @@
 import express from 'express';
 import multer from 'multer';
 import pdfParse from 'pdf-parse';
-import OpenAI from 'openai';
 import auth from '../middleware/auth.js';
 import PDF from '../models/PDF.js';
+import { getAIClient } from '../utils/aiClient.js';
 
 const router = express.Router();
 const upload = multer({ storage: multer.memoryStorage() });
-
-// Initializing OpenAI client (it will handle missing key gracefully via catch or defaults)
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY || 'dummy_key'
-});
 
 router.post('/upload', auth, upload.single('pdf'), async (req, res) => {
   try {
@@ -30,11 +25,12 @@ router.post('/upload', auth, upload.single('pdf'), async (req, res) => {
     }
 
     let summaryData = {};
+    const { client: aiClient, model: aiModel, isConfigured } = getAIClient();
 
-    if (process.env.OPENAI_API_KEY && process.env.OPENAI_API_KEY !== 'your_openai_api_key') {
+    if (isConfigured) {
       try {
-        const response = await openai.chat.completions.create({
-          model: 'gpt-4o-mini',
+        const response = await aiClient.chat.completions.create({
+          model: aiModel,
           response_format: { type: 'json_object' },
           messages: [
             {
@@ -86,7 +82,7 @@ router.get('/list', auth, async (req, res) => {
 
 router.get('/:id', auth, async (req, res) => {
   try {
-    const doc = await PDF.findOne({ _id: req.id, userId: req.user });
+    const doc = await PDF.findOne({ _id: req.params.id, userId: req.user });
     if (!doc) return res.status(404).json({ message: 'Document not found' });
     res.json(doc);
   } catch (err) {

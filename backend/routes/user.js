@@ -7,6 +7,8 @@ import Flashcard from '../models/Flashcard.js';
 import Quiz from '../models/Quiz.js';
 import Bookmark from '../models/Bookmark.js';
 
+import CodeAnalysis from '../models/CodeAnalysis.js';
+
 const router = express.Router();
 
 // Get Dashboard Data
@@ -17,10 +19,92 @@ router.get('/dashboard', auth, async (req, res) => {
     const notesCount = await Note.countDocuments({ userId: req.user });
     const cardsCount = await Flashcard.countDocuments({ userId: req.user });
     const quizCount = await Quiz.countDocuments({ userId: req.user });
+    const codeCount = await CodeAnalysis.countDocuments({ userId: req.user });
 
     const recentPDFs = await PDF.find({ userId: req.user }).sort({ createdAt: -1 }).limit(3).select('title createdAt');
     const recentVideos = await Video.find({ userId: req.user }).sort({ createdAt: -1 }).limit(3).select('title url createdAt');
     const bookmarks = await Bookmark.find({ userId: req.user }).limit(5);
+
+    // Calculate weekly study progress dynamically
+    const sevenDaysAgo = new Date();
+    sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 6);
+    sevenDaysAgo.setHours(0, 0, 0, 0);
+
+    const pdfs = await PDF.find({ userId: req.user, createdAt: { $gte: sevenDaysAgo } }).select('createdAt');
+    const videos = await Video.find({ userId: req.user, createdAt: { $gte: sevenDaysAgo } }).select('createdAt');
+    const notes = await Note.find({ userId: req.user, createdAt: { $gte: sevenDaysAgo } }).select('createdAt');
+    const quizzes = await Quiz.find({ userId: req.user, createdAt: { $gte: sevenDaysAgo } }).select('createdAt');
+    const codes = await CodeAnalysis.find({ userId: req.user, createdAt: { $gte: sevenDaysAgo } }).select('createdAt');
+
+    const daysOfWeek = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const weeklyDataMap = {};
+    for (let i = 0; i < 7; i++) {
+      const d = new Date();
+      d.setDate(d.getDate() - (6 - i));
+      const dayName = daysOfWeek[d.getDay()];
+      weeklyDataMap[dayName] = 0;
+    }
+
+    const addHours = (items, weight) => {
+      items.forEach(item => {
+        const dayName = daysOfWeek[new Date(item.createdAt).getDay()];
+        if (weeklyDataMap[dayName] !== undefined) {
+          weeklyDataMap[dayName] += weight;
+        }
+      });
+    };
+
+    addHours(pdfs, 1.5);
+    addHours(videos, 1.0);
+    addHours(notes, 0.5);
+    addHours(quizzes, 0.5);
+    addHours(codes, 0.5);
+
+    const weeklyProgress = Object.keys(weeklyDataMap).map(day => ({
+      day,
+      hours: Math.round(weeklyDataMap[day] * 10) / 10
+    }));
+
+    const weeklyStudyHours = weeklyProgress.reduce((sum, d) => sum + d.hours, 0);
+
+    // Calculate streak
+    let streak = 0;
+    const allActivities = [
+      ...pdfs.map(p => new Date(p.createdAt)),
+      ...videos.map(v => new Date(v.createdAt)),
+      ...notes.map(n => new Date(n.createdAt)),
+      ...quizzes.map(q => new Date(q.createdAt)),
+      ...codes.map(c => new Date(c.createdAt))
+    ].map(date => {
+      const d = new Date(date);
+      d.setHours(0, 0, 0, 0);
+      return d.getTime();
+    });
+
+    const uniqueActivityDays = Array.from(new Set(allActivities)).sort((a, b) => b - a);
+
+    const todayDate = new Date();
+    todayDate.setHours(0, 0, 0, 0);
+    
+    const hasWorkedToday = uniqueActivityDays.includes(todayDate.getTime());
+    const yesterdayDate = new Date();
+    yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+    yesterdayDate.setHours(0, 0, 0, 0);
+    const hasWorkedYesterday = uniqueActivityDays.includes(yesterdayDate.getTime());
+
+    if (hasWorkedToday || hasWorkedYesterday) {
+      let tempDate = new Date();
+      if (!hasWorkedToday && hasWorkedYesterday) {
+        tempDate.setDate(tempDate.getDate() - 1);
+      }
+      tempDate.setHours(0, 0, 0, 0);
+
+      while (uniqueActivityDays.includes(tempDate.getTime())) {
+        streak++;
+        tempDate.setDate(tempDate.getDate() - 1);
+        tempDate.setHours(0, 0, 0, 0);
+      }
+    }
 
     res.json({
       counts: {
@@ -28,12 +112,15 @@ router.get('/dashboard', auth, async (req, res) => {
         videos: videoCount,
         notes: notesCount,
         flashcards: cardsCount,
-        quizzes: quizCount
+        quizzes: quizCount,
+        codes: codeCount
       },
       recentPDFs,
       recentVideos,
       bookmarks,
-      weeklyProgress: [4, 6, 2, 8, 5, 3, 9] // mock learning hours per day of the week
+      weeklyProgress,
+      weeklyStudyHours,
+      streak
     });
   } catch (err) {
     res.status(500).json({ error: err.message });

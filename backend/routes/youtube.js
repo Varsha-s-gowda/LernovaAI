@@ -1,14 +1,10 @@
 import express from 'express';
 import { YoutubeTranscript } from 'youtube-transcript';
-import OpenAI from 'openai';
 import auth from '../middleware/auth.js';
 import Video from '../models/Video.js';
+import { getAIClient } from '../utils/aiClient.js';
 
 const router = express.Router();
-
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY || 'dummy_key'
-});
 
 router.post('/process', auth, async (req, res) => {
   try {
@@ -26,10 +22,12 @@ router.post('/process', auth, async (req, res) => {
     }
 
     let summaryData = {};
-    if (process.env.OPENAI_API_KEY && process.env.OPENAI_API_KEY !== 'your_openai_api_key') {
+    const { client: aiClient, model: aiModel, isConfigured } = getAIClient();
+
+    if (isConfigured) {
       try {
-        const response = await openai.chat.completions.create({
-          model: 'gpt-4o-mini',
+        const response = await aiClient.chat.completions.create({
+          model: aiModel,
           response_format: { type: 'json_object' },
           messages: [
             {
