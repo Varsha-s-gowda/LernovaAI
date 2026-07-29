@@ -11,7 +11,7 @@ export default function Login({ onNavigate, onLoginSuccess }: { onNavigate: (pat
     e.preventDefault();
     setLoading(true);
     setError('');
-    
+
     // Simulate login API call or hit backend if available
     try {
       const response = await fetch('http://localhost:5000/api/auth/login', {
@@ -37,67 +37,79 @@ export default function Login({ onNavigate, onLoginSuccess }: { onNavigate: (pat
   };
 
   return (
-    <div className="bg-slate-950 text-white min-h-screen flex items-center justify-center font-sans p-6 relative">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-violet-600/10 rounded-full blur-3xl pointer-events-none -z-10" />
+    <div className="bg-[#FAFBFD] text-[#0F172A] min-h-screen flex items-center justify-center font-sans p-6 relative overflow-hidden">
+      
+      {/* Immersive background concept artwork layer */}
+      <div 
+        className="fixed inset-0 pointer-events-none z-0"
+        style={{
+          backgroundImage: "url('/bg-topology.png')",
+          backgroundSize: 'cover',
+          backgroundPosition: 'center center',
+          opacity: 0.75
+        }}
+      />
 
-      <div className="w-full max-w-md p-8 rounded-3xl border border-slate-900 bg-slate-900/30 backdrop-blur-xl space-y-6">
+      <div className="w-full max-w-md p-8 rounded-[28px] border border-white/60 bg-white/35 backdrop-blur-[45px] space-y-6 shadow-2xl z-10 relative">
         <div className="text-center space-y-2">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-violet-500 to-fuchsia-500 flex items-center justify-center font-bold text-white text-xl mx-auto shadow-lg shadow-violet-600/20">L</div>
-          <h2 className="text-2xl font-bold tracking-tight">Welcome back</h2>
-          <p className="text-sm text-slate-400 font-light">Enter your keys to continue learning</p>
+          <div className="w-12 h-12 rounded-2xl overflow-hidden flex items-center justify-center mx-auto shadow-md shadow-sky-500/10 bg-white border border-white/80">
+            <img src="/logo.png" alt="Lernova AI Logo" className="w-full h-full object-cover" />
+          </div>
+          <h2 className="text-2xl font-bold tracking-tight text-[#0F172A]">Welcome back</h2>
+          <p className="text-xs text-[#475569] font-light">Enter your keys to continue learning</p>
         </div>
 
         {error && (
-          <div className="bg-red-500/10 border border-red-500/20 text-red-400 text-xs py-3 px-4 rounded-xl">
+          <div className="bg-red-500/10 border border-red-500/20 text-red-500 text-xs py-3 px-4 rounded-xl">
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Email Address</label>
-            <div className="flex items-center gap-3 bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-slate-400 focus-within:border-violet-500 transition-colors">
-              <Mail className="w-5 h-5" />
-              <input 
-                type="email" 
-                required 
+            <label className="text-xs font-bold text-[#475569] uppercase tracking-wider">Email Address</label>
+            <div className="flex items-center gap-3 bg-white/70 border border-white/80 rounded-xl px-4 py-3 text-[#475569] focus-within:border-[#0EA5E9]/50 transition-colors shadow-sm">
+              <Mail className="w-5 h-5 text-[#0EA5E9]" />
+              <input
+                type="email"
+                required
                 value={email}
                 onChange={e => setEmail(e.target.value)}
-                placeholder="you@domain.com" 
-                className="bg-transparent border-none outline-none w-full text-sm text-white" 
+                placeholder="you@domain.com"
+                className="bg-transparent border-none outline-none w-full text-sm text-[#0F172A] placeholder-[#94A3B8]"
               />
             </div>
           </div>
 
           <div className="space-y-1.5">
             <div className="flex justify-between items-center">
-              <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Password</label>
-              <a href="#" className="text-xs text-violet-400 hover:text-violet-300">Forgot Password?</a>
+              <label className="text-xs font-bold text-[#475569] uppercase tracking-wider">Password</label>
+              <a href="#" className="text-xs text-[#0EA5E9] hover:text-[#0284c7] font-semibold">Forgot Password?</a>
             </div>
-            <div className="flex items-center gap-3 bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-slate-400 focus-within:border-violet-500 transition-colors">
-              <Lock className="w-5 h-5" />
-              <input 
-                type="password" 
-                required 
+            <div className="flex items-center gap-3 bg-white/70 border border-white/80 rounded-xl px-4 py-3 text-[#475569] focus-within:border-[#0EA5E9]/50 transition-colors shadow-sm">
+              <Lock className="w-5 h-5 text-[#0EA5E9]" />
+              <input
+                type="password"
+                required
                 value={password}
                 onChange={e => setPassword(e.target.value)}
-                placeholder="••••••••" 
-                className="bg-transparent border-none outline-none w-full text-sm text-white" 
+                placeholder="••••••••"
+                className="bg-transparent border-none outline-none w-full text-sm text-[#0F172A] placeholder-[#94A3B8]"
               />
             </div>
           </div>
 
-          <button 
-            type="submit" 
+          <button
+            type="submit"
             disabled={loading}
-            className="w-full py-4 rounded-xl bg-violet-600 hover:bg-violet-500 disabled:bg-violet-600/50 text-sm font-bold text-white transition-all shadow-lg shadow-violet-600/20 hover:scale-[1.02] flex items-center justify-center gap-2"
+            className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#0EA5E9] to-[#14B8A6] disabled:opacity-55 text-sm font-extrabold text-white transition-all shadow-md shadow-sky-600/10 hover:scale-[1.02] flex items-center justify-center gap-2 cursor-pointer"
           >
             {loading ? 'Signing in...' : 'Sign In'} <ArrowRight className="w-4 h-4" />
           </button>
         </form>
 
-        <div className="text-center text-xs text-slate-500 font-light">
-          Don't have an account? <button onClick={() => onNavigate('signup')} className="text-violet-400 hover:text-violet-300 font-medium">Create one</button>
+        <div className="text-center text-xs text-slate-500 font-light border-t border-white/40 pt-4">
+          Don't have an account? <button onClick={() => onNavigate('signup')} className="text-[#0EA5E9] hover:text-[#0284c7] font-bold">Create one</button>
         </div>
       </div>
     </div>

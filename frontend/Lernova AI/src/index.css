@@ -1,37 +1,94 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-50: #ecfeff;
-  --color-brand-100: #cffafe;
-  --color-brand-500: #0d9488;
-  --color-brand-600: #0f766e;
-  --color-brand-900: #115e59;
+  --color-brand-50: #f0f9ff;
+  --color-brand-100: #e0f2fe;
+  --color-brand-500: #0ea5e9;
+  --color-brand-600: #0284c7;
+  --color-brand-900: #0c4a6e;
   --font-sans: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
   body {
     @apply transition-colors duration-300;
+    background-image: url('/bg-topology.png');
+    background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
+    background-color: #FAFBFD;
+    color: #0F172A;
+    font-family: 'Outfit', 'Inter', sans-serif;
+    overflow-x: hidden;
   }
 }
 
-/* Glassmorphism custom classes */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+/* 3D Immersive parallax layer container */
+.parallax-bg {
+  position: absolute;
+  inset: -10%;
+  pointer-events: none;
+  z-index: -10;
+  transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-.glass-panel-light {
+/* Glassmorphism blur(40px) container with shadow glows */
+.glass-container-hero {
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 80px 200px rgba(40, 130, 255, 0.18);
+}
+
+/* Glassmorphic Cards with reflections */
+.glass-card-reflected {
   background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.04);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.glass-card-reflected:hover {
+  border-color: rgba(14, 165, 233, 0.4);
+  box-shadow: 0 25px 50px -12px rgba(14, 165, 233, 0.15);
+  transform: translateY(-5px);
 }
 
-.text-gradient {
-  background: linear-gradient(135deg, #22d3ee 0%, #0d9488 50%, #0284c7 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Connect dot glow animation */
+@keyframes pulseGlowCyan {
+  0%, 100% {
+    box-shadow: 0 0 8px 2px rgba(14, 165, 233, 0.3);
+    opacity: 0.8;
+  }
+  50% {
+    box-shadow: 0 0 16px 4px rgba(14, 165, 233, 0.6);
+    opacity: 1;
+  }
+}
+
+.dot-glow-cyan {
+  animation: pulseGlowCyan 3s infinite ease-in-out;
+}
+
+@keyframes pulseGlowEmerald {
+  0%, 100% {
+    box-shadow: 0 0 8px 2px rgba(20, 184, 166, 0.3);
+    opacity: 0.8;
+  }
+  50% {
+    box-shadow: 0 0 16px 4px rgba(20, 184, 166, 0.6);
+    opacity: 1;
+  }
+}
+
+.dot-glow-emerald {
+  animation: pulseGlowEmerald 3s infinite ease-in-out;
+}
+
+/* Animated glass waves background texture */
+.glass-wave {
+  background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.85) 100%);
+  backdrop-filter: blur(10px);
 }

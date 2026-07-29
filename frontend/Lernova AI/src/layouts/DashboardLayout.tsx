@@ -59,7 +59,9 @@ export default function DashboardLayout({ children, currentTab, setCurrentTab }:
       <aside className="w-64 border-r border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 backdrop-blur-md p-6 flex flex-col justify-between">
         <div>
           <div className="flex items-center gap-3 mb-8">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-teal-500 to-cyan-500 flex items-center justify-center font-bold text-white">L</div>
+            <div className="w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center shadow">
+              <img src="/logo.png" alt="Lernova AI Logo" className="w-full h-full object-cover" />
+            </div>
             <span className="font-bold text-xl tracking-tight bg-gradient-to-r from-teal-500 to-cyan-500 bg-clip-text text-transparent">Learnova AI</span>
           </div>
 

@@ -50,7 +50,7 @@ function MainApp() {
 
   return (
     <Routes>
-      <Route path="/" element={<Landing onNavigate={(path) => navigate(`/${path}`)} />} />
+      <Route path="/" element={<Landing onNavigate={(path) => navigate(`/${path}`)} onLoginSuccess={handleLoginSuccess} />} />
       <Route path="/login" element={<Login onNavigate={(path) => navigate(`/${path}`)} onLoginSuccess={handleLoginSuccess} />} />
       <Route path="/signup" element={<Signup onNavigate={(path) => navigate(`/${path}`)} onSignupSuccess={handleLoginSuccess} />} />
       

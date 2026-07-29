@@ -32,14 +32,16 @@ export default function Signup({ onNavigate, onSignupSuccess }: { onNavigate: (p
   };
 
   return (
-    <div className="bg-slate-950 text-white min-h-screen flex items-center justify-center font-sans p-6 relative">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-violet-600/10 rounded-full blur-3xl pointer-events-none -z-10" />
+    <div className="bg-[#FFFFFF] text-[#0F172A] min-h-screen flex items-center justify-center font-sans p-6 relative">
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-sky-500/5 rounded-full blur-3xl pointer-events-none -z-10" />
 
-      <div className="w-full max-w-md p-8 rounded-3xl border border-slate-900 bg-slate-900/30 backdrop-blur-xl space-y-6">
+      <div className="w-full max-w-md p-8 rounded-3xl border border-[#E2E8F0] bg-[#F8FAFC] space-y-6 shadow-sm">
         <div className="text-center space-y-2">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-violet-500 to-fuchsia-500 flex items-center justify-center font-bold text-white text-xl mx-auto shadow-lg shadow-violet-600/20">L</div>
+          <div className="w-12 h-12 rounded-2xl overflow-hidden flex items-center justify-center mx-auto shadow-md shadow-sky-500/10">
+            <img src="/logo.png" alt="Lernova AI Logo" className="w-full h-full object-cover" />
+          </div>
           <h2 className="text-2xl font-bold tracking-tight">Create your account</h2>
-          <p className="text-sm text-slate-400 font-light">Join Learnova AI and start technical mastery</p>
+          <p className="text-sm text-[#475569] font-light">Join Learnova AI and start technical mastery</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
