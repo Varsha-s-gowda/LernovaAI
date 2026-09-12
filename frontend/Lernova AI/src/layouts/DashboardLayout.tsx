@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { LayoutDashboard, BookOpen, Video, Code, Award, Calendar, Search, Sun, Moon, LogOut } from 'lucide-react';
+import { LayoutDashboard, BookOpen, Video, Code, Award, Calendar, Search, LogOut } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 export default function DashboardLayout({ children, currentTab, setCurrentTab }: { children: React.ReactNode, currentTab: string, setCurrentTab: (tab: string) => void }) {
@@ -53,7 +53,7 @@ export default function DashboardLayout({ children, currentTab, setCurrentTab }:
   return (
     <div className="bg-[#F4F5F8] text-slate-900 min-h-screen flex font-sans">
       {/* Sidebar */}
-      <aside className="w-64 border-r border-slate-200/80 bg-[#FAFAFC] p-6 flex flex-col justify-between shadow-xs z-20">
+      <aside className="w-64 border-r border-indigo-100 bg-white p-6 flex flex-col justify-between shadow-xl shadow-indigo-500/5 z-20">
         <div>
           <div className="flex items-center gap-3 mb-8">
             <div className="w-10 h-10 rounded-2xl overflow-hidden flex items-center justify-center shadow-md bg-gradient-to-br from-indigo-500 via-purple-500 to-teal-500 p-0.5">
@@ -72,7 +72,7 @@ export default function DashboardLayout({ children, currentTab, setCurrentTab }:
                 <button
                   key={item.id}
                   onClick={() => setCurrentTab(item.id)}
-                  className={`flex items-center gap-3.5 px-4 py-3.5 rounded-2xl transition-all duration-200 w-full text-left font-bold text-sm ${isActive
+                  className={`flex items-center gap-3.5 px-4 py-3.5 rounded-2xl transition-all duration-200 w-full text-left font-bold text-sm cursor-pointer ${isActive
                     ? 'bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600 text-white shadow-lg shadow-indigo-500/25 scale-[1.02]'
                     : 'hover:bg-indigo-50/80 text-slate-600 hover:text-indigo-600'
                     }`}
@@ -85,8 +85,8 @@ export default function DashboardLayout({ children, currentTab, setCurrentTab }:
           </nav>
         </div>
 
-        <div className="pt-4 border-t border-slate-200/80">
-          <button onClick={handleLogout} className="flex items-center gap-3 p-3 rounded-2xl hover:bg-rose-50 text-rose-600 w-full transition-colors font-bold text-sm">
+        <div className="pt-4 border-t border-slate-100">
+          <button onClick={handleLogout} className="flex items-center gap-3 p-3 rounded-2xl hover:bg-rose-50 text-rose-600 w-full transition-colors font-bold text-sm cursor-pointer">
             <LogOut className="w-5 h-5" />
             <span>Logout</span>
           </button>
@@ -95,16 +95,15 @@ export default function DashboardLayout({ children, currentTab, setCurrentTab }:
 
       {/* Main Content */}
       <main className="flex-1 flex flex-col min-w-0 bg-[#F4F5F8]">
-        <header className="h-16 border-b border-slate-200/80 flex items-center justify-between px-8 bg-[#FAFAFC] z-10 shadow-2xs">
-          <div className="flex items-center gap-2 bg-white px-4 py-2.5 rounded-2xl border border-slate-200 text-slate-400 w-96 max-w-full focus-within:border-indigo-500 focus-within:ring-4 focus-within:ring-indigo-500/10 transition-all">
+        <header className="h-16 border-b border-indigo-100 flex items-center justify-between px-8 bg-white z-10 shadow-sm">
+          <div className="flex items-center gap-2 bg-indigo-50/50 px-4 py-2.5 rounded-2xl border border-indigo-100 text-slate-400 w-96 max-w-full focus-within:border-indigo-500 focus-within:ring-4 focus-within:ring-indigo-500/10 transition-all">
             <Search className="w-4 h-4 text-indigo-500" />
             <input type="text" placeholder="Search across summaries, notes..." className="bg-transparent border-none outline-none w-full text-sm text-slate-800 placeholder:text-slate-400 font-medium" />
-            <kbd className="text-[10px] bg-slate-100 px-2 py-0.5 rounded-md text-slate-500 font-mono">Ctrl + K</kbd>
           </div>
 
           <div className="flex items-center gap-4">
             <div className="text-right hidden sm:block">
-              <div className="font-extrabold text-sm text-slate-900">{userName}</div>
+              <div className="font-extrabold text-sm text-indigo-950">{userName}</div>
               <div className="text-xs text-indigo-600 font-bold">Streak: 🔥 {streak} {streak === 1 ? 'Day' : 'Days'}</div>
             </div>
             <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 p-0.5 shadow-md">
