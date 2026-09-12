@@ -8,7 +8,6 @@ import Dashboard from './pages/Dashboard';
 import PDFAssistant from './pages/PDFAssistant';
 import YouTubeAssistant from './pages/YouTubeAssistant';
 import CodeXRay from './pages/CodeXRay';
-import ChatTutor from './pages/ChatTutor';
 import InterviewPrep from './pages/InterviewPrep';
 import StudyPlanner from './pages/StudyPlanner';
 
@@ -37,8 +36,6 @@ function MainApp() {
         return <YouTubeAssistant />;
       case 'code':
         return <CodeXRay />;
-      case 'chat':
-        return <ChatTutor />;
       case 'interview':
         return <InterviewPrep />;
       case 'planner':
@@ -53,9 +50,9 @@ function MainApp() {
       <Route path="/" element={<Landing onNavigate={(path) => navigate(`/${path}`)} onLoginSuccess={handleLoginSuccess} />} />
       <Route path="/login" element={<Login onNavigate={(path) => navigate(`/${path}`)} onLoginSuccess={handleLoginSuccess} />} />
       <Route path="/signup" element={<Signup onNavigate={(path) => navigate(`/${path}`)} onSignupSuccess={handleLoginSuccess} />} />
-      
-      <Route 
-        path="/dashboard" 
+
+      <Route
+        path="/dashboard"
         element={
           user ? (
             <DashboardLayout currentTab={currentTab} setCurrentTab={setCurrentTab}>
@@ -64,7 +61,7 @@ function MainApp() {
           ) : (
             <Navigate to="/login" />
           )
-        } 
+        }
       />
     </Routes>
   );

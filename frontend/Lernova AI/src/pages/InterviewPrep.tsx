@@ -19,23 +19,28 @@ export default function InterviewPrep() {
   };
 
   return (
-    <div className="space-y-8">
-      {/* Title */}
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight">Interview Preparation</h1>
-        <p className="text-sm text-slate-400 font-light font-sans font-sans">Practice standard concept categories, read key answers, and review mock question lists.</p>
+    <div className="space-y-8 font-sans">
+      {/* Title Header */}
+      <div className="flex items-center gap-4 p-6 rounded-3xl bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-600 text-white shadow-xl shadow-emerald-500/20">
+        <div className="p-3 bg-white/20 backdrop-blur-md rounded-2xl">
+          <Award className="w-8 h-8 text-white" />
+        </div>
+        <div>
+          <h1 className="text-2xl sm:text-3xl font-black tracking-tight">Interview Preparation</h1>
+          <p className="text-sm text-emerald-100 font-medium mt-0.5">Practice standard concept categories, read key answers, and review mock question lists.</p>
+        </div>
       </div>
 
       {/* Category selector */}
-      <div className="flex gap-2 overflow-x-auto pb-2">
+      <div className="flex gap-3 overflow-x-auto pb-2">
         {categories.map(cat => (
           <button 
             key={cat}
             onClick={() => setSelectedCat(cat)}
-            className={`px-4 py-2 rounded-xl text-xs font-semibold border transition-all ${
+            className={`px-5 py-2.5 rounded-2xl text-xs font-extrabold transition-all cursor-pointer ${
               selectedCat === cat 
-                ? 'bg-violet-600 border-violet-600 text-white shadow-lg shadow-violet-600/20' 
-                : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
+                ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-lg shadow-indigo-500/30 scale-105' 
+                : 'bg-white border border-indigo-100 text-indigo-950 hover:bg-indigo-50 hover:border-indigo-300 shadow-sm'
             }`}
           >
             {cat}
@@ -48,12 +53,14 @@ export default function InterviewPrep() {
         {(questions[selectedCat] || [
           { q: `Sample interview question for ${selectedCat}`, a: "Answer details will be generated dynamically by Learnova AI tutor." }
         ]).map((item, i) => (
-          <div key={i} className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/30 space-y-4">
-            <h3 className="font-semibold text-base flex items-start gap-3">
-              <HelpCircle className="w-5 h-5 text-violet-400 shrink-0 mt-0.5" />
-              <span>{item.q}</span>
+          <div key={i} className="p-6 sm:p-7 rounded-3xl border border-indigo-100 bg-white shadow-xl shadow-indigo-500/5 space-y-4">
+            <h3 className="font-extrabold text-base text-indigo-950 flex items-start gap-3">
+              <span className="p-2 rounded-xl bg-indigo-100 text-indigo-600 shrink-0">
+                <HelpCircle className="w-5 h-5" />
+              </span>
+              <span className="mt-1">{item.q}</span>
             </h3>
-            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/20 border border-slate-100 dark:border-slate-850/80 text-sm text-slate-300 font-light leading-relaxed">
+            <div className="p-4 rounded-2xl bg-gradient-to-br from-indigo-50/80 via-purple-50/40 to-blue-50/80 border border-indigo-100 text-sm text-slate-700 font-medium leading-relaxed">
               {item.a}
             </div>
           </div>

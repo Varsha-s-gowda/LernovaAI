@@ -40,37 +40,42 @@ export default function YouTubeAssistant() {
   };
 
   return (
-    <div className="space-y-8">
-      {/* Title */}
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight">YouTube Assistant</h1>
-        <p className="text-sm text-slate-400 font-light font-sans">Paste a YouTube lecture link to parse transcripts, highlight core timelines, and extract key summary checklists.</p>
+    <div className="space-y-8 font-sans">
+      {/* Header Banner */}
+      <div className="flex items-center gap-4 p-6 rounded-3xl bg-gradient-to-r from-rose-600 via-purple-600 to-indigo-600 text-white shadow-xl shadow-rose-500/20">
+        <div className="p-3 bg-white/20 backdrop-blur-md rounded-2xl">
+          <Video className="w-8 h-8 text-white" />
+        </div>
+        <div>
+          <h1 className="text-2xl sm:text-3xl font-black tracking-tight">YouTube AI Assistant</h1>
+          <p className="text-sm text-rose-100 font-medium mt-0.5">Paste a YouTube lecture link to parse transcripts, highlight timelines, and extract study summaries.</p>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Input Column */}
         <div className="space-y-6">
-          <form onSubmit={handleSubmit} className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/30 space-y-4">
-            <h3 className="font-semibold text-base flex items-center gap-2">
-              <Video className="w-5 h-5 text-red-500" /> Study Video Link
+          <form onSubmit={handleSubmit} className="p-6 sm:p-7 rounded-3xl border border-rose-100 bg-white shadow-xl shadow-rose-500/5 space-y-5">
+            <h3 className="font-extrabold text-base text-indigo-950 flex items-center gap-2">
+              <Video className="w-5 h-5 text-rose-600" /> Study Video Link
             </h3>
             
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider">YouTube URL</label>
+              <label className="text-xs font-black text-rose-600 uppercase tracking-wider">YouTube Link URL</label>
               <input 
                 type="text" 
                 required 
                 value={url}
                 onChange={e => setUrl(e.target.value)}
                 placeholder="https://www.youtube.com/watch?v=..." 
-                className="bg-slate-900 border border-slate-850 rounded-xl px-4 py-3 text-sm text-white w-full outline-none focus:border-teal-500" 
+                className="bg-rose-50/50 border border-rose-200 rounded-2xl px-4 py-3.5 text-sm text-indigo-950 w-full outline-none focus:border-rose-500 focus:bg-white focus:ring-4 focus:ring-rose-500/10 transition-all placeholder:text-slate-400 font-medium" 
               />
             </div>
 
             <button 
               type="submit" 
               disabled={!url || loading}
-              className="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-500 disabled:bg-teal-600/50 text-sm font-bold text-white transition-colors"
+              className="w-full py-4 rounded-2xl bg-gradient-to-r from-rose-600 via-purple-600 to-indigo-600 text-white shadow-lg shadow-rose-500/30 hover:shadow-xl hover:shadow-rose-500/40 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 text-sm font-extrabold transition-all cursor-pointer"
             >
               {loading ? 'Analyzing transcript...' : 'Process Video'}
             </button>
@@ -80,8 +85,8 @@ export default function YouTubeAssistant() {
         {/* Output Column */}
         <div className="lg:col-span-2 space-y-6">
           {error && (
-            <div className="p-4 rounded-xl border border-red-500/30 bg-red-500/10 text-red-400 text-sm flex gap-3 items-center">
-              <AlertCircle className="w-5 h-5 shrink-0" />
+            <div className="p-5 rounded-2xl border border-rose-200 bg-rose-50 text-rose-700 text-sm font-semibold flex gap-3 items-center shadow-sm">
+              <AlertCircle className="w-5 h-5 shrink-0 text-rose-600" />
               <span>{error}</span>
             </div>
           )}
@@ -90,22 +95,22 @@ export default function YouTubeAssistant() {
             <div className="space-y-6 animate-fade-in">
               {/* Summary */}
               {result.summary && (
-                <div className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/30 space-y-3">
-                  <h3 className="font-semibold text-lg text-gradient flex items-center gap-2"><BookOpen className="w-5 h-5 text-teal-400" /> Video Summary</h3>
-                  <p className="text-sm text-slate-300 leading-relaxed font-light">{result.summary}</p>
+                <div className="p-6 sm:p-7 rounded-3xl border border-rose-100 bg-white shadow-xl shadow-indigo-500/5 space-y-3">
+                  <h3 className="font-extrabold text-lg text-rose-600 flex items-center gap-2"><BookOpen className="w-5 h-5" /> Video Summary</h3>
+                  <p className="text-sm text-slate-700 leading-relaxed font-normal">{result.summary}</p>
                 </div>
               )}
 
               {/* Key Concepts */}
               {result.keyConcepts && result.keyConcepts.length > 0 && (
-                <div className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/30 space-y-3">
-                  <h3 className="font-semibold text-base flex items-center gap-2">
-                    <Key className="w-5 h-5 text-teal-400" /> Key Concepts Covered
+                <div className="p-6 sm:p-7 rounded-3xl border border-rose-100 bg-white shadow-xl shadow-indigo-500/5 space-y-3">
+                  <h3 className="font-extrabold text-base text-indigo-950 flex items-center gap-2">
+                    <Key className="w-5 h-5 text-rose-600" /> Key Concepts Covered
                   </h3>
-                  <ul className="space-y-2">
+                  <ul className="space-y-2.5">
                     {result.keyConcepts.map((concept: string, i: number) => (
-                      <li key={i} className="text-sm text-slate-300 font-light flex gap-3 items-start leading-relaxed">
-                        <span className="w-1.5 h-1.5 bg-teal-500 rounded-full mt-2 shrink-0" />
+                      <li key={i} className="text-sm text-slate-700 font-medium flex gap-3 items-start leading-relaxed p-3 rounded-xl bg-purple-50/50 border border-purple-100">
+                        <span className="w-2.5 h-2.5 bg-rose-600 rounded-full mt-1.5 shrink-0" />
                         <span>{concept}</span>
                       </li>
                     ))}
@@ -115,15 +120,15 @@ export default function YouTubeAssistant() {
 
               {/* Timestamps */}
               {result.timestamps && result.timestamps.length > 0 && (
-                <div className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/30 space-y-3">
-                  <h3 className="font-semibold text-base flex items-center gap-2">
-                    <Clock className="w-5 h-5 text-teal-400" /> Lecture Timestamps
+                <div className="p-6 sm:p-7 rounded-3xl border border-rose-100 bg-white shadow-xl shadow-indigo-500/5 space-y-3">
+                  <h3 className="font-extrabold text-base text-indigo-950 flex items-center gap-2">
+                    <Clock className="w-5 h-5 text-rose-600" /> Lecture Timestamps
                   </h3>
                   <div className="space-y-3">
                     {result.timestamps.map((time: any, i: number) => (
-                      <div key={i} className="flex gap-4 p-3 rounded-xl hover:bg-slate-900/40 border border-transparent hover:border-slate-800 transition-all">
-                        <span className="text-xs font-bold text-teal-400 bg-teal-500/10 border border-teal-500/20 px-2 py-1 rounded-lg self-start">{time.time}</span>
-                        <p className="text-sm text-slate-300 font-light leading-relaxed">{time.description}</p>
+                      <div key={i} className="flex gap-4 p-3.5 rounded-2xl bg-indigo-50/50 border border-indigo-100 hover:border-indigo-300 transition-all">
+                        <span className="text-xs font-black text-indigo-700 bg-indigo-100 px-2.5 py-1 rounded-lg self-start">{time.time}</span>
+                        <p className="text-sm text-slate-700 font-medium leading-relaxed">{time.description}</p>
                       </div>
                     ))}
                   </div>
@@ -132,8 +137,14 @@ export default function YouTubeAssistant() {
             </div>
           ) : (
             !error && (
-              <div className="border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-slate-900/10 p-12 text-center text-slate-500 font-light">
-                Submit a YouTube video URL to see structured timelines and notes here.
+              <div className="border border-rose-100 rounded-3xl bg-gradient-to-br from-white via-rose-50/30 to-purple-50/30 p-12 text-center shadow-xl shadow-indigo-500/5 flex flex-col items-center justify-center space-y-4 min-h-[320px]">
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-rose-500 to-purple-600 flex items-center justify-center text-white shadow-lg shadow-rose-500/30">
+                  <Video className="w-8 h-8" />
+                </div>
+                <div className="max-w-md space-y-1">
+                  <h4 className="text-lg font-extrabold text-indigo-950">No Video Submitted Yet</h4>
+                  <p className="text-sm text-rose-600/80 font-medium">Submit a YouTube video URL on the left to see AI-generated video summaries, key concepts, and lecture timestamps here.</p>
+                </div>
               </div>
             )
           )}

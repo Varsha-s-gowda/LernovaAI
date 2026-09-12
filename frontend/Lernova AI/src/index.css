@@ -12,11 +12,7 @@
 @layer base {
   body {
     @apply transition-colors duration-300;
-    background-image: url('/bg-topology.png');
-    background-size: cover;
-    background-position: center center;
-    background-attachment: fixed;
-    background-color: #FAFBFD;
+    background-color: #F4F5F8;
     color: #0F172A;
     font-family: 'Outfit', 'Inter', sans-serif;
     overflow-x: hidden;
@@ -50,6 +46,7 @@
   box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.04);
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
+
 .glass-card-reflected:hover {
   border-color: rgba(14, 165, 233, 0.4);
   box-shadow: 0 25px 50px -12px rgba(14, 165, 233, 0.15);
@@ -58,10 +55,13 @@
 
 /* Connect dot glow animation */
 @keyframes pulseGlowCyan {
-  0%, 100% {
+
+  0%,
+  100% {
     box-shadow: 0 0 8px 2px rgba(14, 165, 233, 0.3);
     opacity: 0.8;
   }
+
   50% {
     box-shadow: 0 0 16px 4px rgba(14, 165, 233, 0.6);
     opacity: 1;
@@ -73,10 +73,13 @@
 }
 
 @keyframes pulseGlowEmerald {
-  0%, 100% {
+
+  0%,
+  100% {
     box-shadow: 0 0 8px 2px rgba(20, 184, 166, 0.3);
     opacity: 0.8;
   }
+
   50% {
     box-shadow: 0 0 16px 4px rgba(20, 184, 166, 0.6);
     opacity: 1;
@@ -89,6 +92,6 @@
 
 /* Animated glass waves background texture */
 .glass-wave {
-  background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.85) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.85) 100%);
   backdrop-filter: blur(10px);
 }

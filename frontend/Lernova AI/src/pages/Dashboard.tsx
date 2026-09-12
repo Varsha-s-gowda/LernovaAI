@@ -14,7 +14,7 @@ export default function Dashboard() {
       try {
         const u = JSON.parse(savedUser);
         if (u.name) setUserName(u.name);
-      } catch (e) {}
+      } catch (e) { }
     }
 
     // Fetch dashboard data
@@ -45,7 +45,7 @@ export default function Dashboard() {
     { day: 'Sat', hours: 0 },
     { day: 'Sun', hours: 0 }
   ];
-  
+
   const weeklyStudyHours = stats?.weeklyStudyHours !== undefined ? stats.weeklyStudyHours : 0;
   const studyStreak = stats?.streak !== undefined ? stats.streak : 0;
 
@@ -58,85 +58,120 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="space-y-8 animate-fade-in text-white p-2">
-      {/* Title */}
-      <div className="relative">
-        <h1 className="text-3xl font-black tracking-tight bg-gradient-to-r from-white via-slate-100 to-slate-400 bg-clip-text text-transparent">
-          Welcome back, {userName}
-        </h1>
-        <p className="text-xs text-slate-400 font-light mt-1">Here is a quick look at your study progress and recommendations.</p>
+    <div className="space-y-8 animate-fade-in text-slate-900 p-1 font-sans">
+      {/* Welcome Banner */}
+      <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-700 p-8 text-white shadow-xl shadow-indigo-500/15">
+        <div className="absolute -right-10 -bottom-10 w-60 h-60 bg-white/10 rounded-full blur-2xl pointer-events-none" />
+        <div className="relative z-10 space-y-2">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-xs font-bold uppercase tracking-wider text-indigo-100">
+            ✨ AI-Powered Study Workspace
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+            Welcome back, {userName}! 👋
+          </h1>
+          <p className="text-sm text-indigo-100/90 font-medium max-w-xl">
+            Track your study streaks, analyze PDFs & YouTube lectures, and practice coding algorithms with your AI assistant.
+          </p>
+        </div>
       </div>
 
-      {/* Grid widgets */}
+      {/* Grid Stat Widgets */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {[
-          { label: 'Weekly Study Hours', value: `${weeklyStudyHours} Hours`, icon: Clock, color: 'text-sky-400 bg-sky-500/10 border-sky-500/20' },
-          { label: 'Study Streak', value: `${studyStreak} Days`, icon: Flame, color: 'text-amber-400 bg-amber-500/10 border-amber-500/20' },
-          { label: 'PDFs Analyzed', value: `${counts.pdfs} Documents`, icon: BookOpen, color: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20' },
-          { label: 'Videos Summarized', value: `${counts.videos} Videos`, icon: Video, color: 'text-rose-400 bg-rose-500/10 border-rose-500/20' }
+          { 
+            label: 'Weekly Study Hours', 
+            value: `${weeklyStudyHours} Hours`, 
+            icon: Clock, 
+            iconBg: 'bg-indigo-600 text-white shadow-md shadow-indigo-500/25'
+          },
+          { 
+            label: 'Study Streak', 
+            value: `${studyStreak} Days`, 
+            icon: Flame, 
+            iconBg: 'bg-amber-500 text-white shadow-md shadow-amber-500/25'
+          },
+          { 
+            label: 'PDFs Analyzed', 
+            value: `${counts.pdfs} Documents`, 
+            icon: BookOpen, 
+            iconBg: 'bg-emerald-600 text-white shadow-md shadow-emerald-500/25'
+          },
+          { 
+            label: 'Videos Summarized', 
+            value: `${counts.videos} Videos`, 
+            icon: Video, 
+            iconBg: 'bg-rose-500 text-white shadow-md shadow-rose-500/25'
+          }
         ].map((widget, i) => {
           const Icon = widget.icon;
           return (
-            <div key={i} className="p-5 rounded-2xl border border-slate-800/80 bg-slate-950/60 backdrop-blur-md flex items-center justify-between shadow-lg hover:border-slate-700 transition-all duration-300">
+            <div key={i} className="p-5 rounded-3xl border border-indigo-100 bg-white flex items-center justify-between shadow-xl shadow-indigo-500/5 hover:shadow-2xl hover:border-indigo-300 transition-all duration-300">
               <div className="space-y-1">
-                <div className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">{widget.label}</div>
-                <div className="text-2xl font-black text-white">{widget.value}</div>
+                <div className="text-[10px] text-indigo-600 font-extrabold uppercase tracking-wider">{widget.label}</div>
+                <div className="text-2xl font-black text-indigo-950">{widget.value}</div>
               </div>
-              <div className={`w-11 h-11 rounded-xl border flex items-center justify-center shadow-inner ${widget.color}`}>
-                <Icon className="w-5.5 h-5.5" />
+              <div className={`w-12 h-12 rounded-2xl flex items-center justify-center ${widget.iconBg}`}>
+                <Icon className="w-6 h-6" />
               </div>
             </div>
           );
         })}
       </div>
 
-      {/* Graph Section */}
+      {/* Graph Section & AI Recommendations */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="p-6 rounded-[28px] border border-slate-800/80 bg-slate-950/60 backdrop-blur-md lg:col-span-2 space-y-6 shadow-xl">
-          <div className="flex justify-between items-center pb-2 border-b border-slate-900">
-            <h3 className="font-bold text-sm text-slate-200">Weekly Activity Graph</h3>
-            <span className="text-[10px] font-mono text-slate-500">Hours spent per day</span>
+        {/* Graph Card */}
+        <div className="p-6 sm:p-7 rounded-[32px] border border-indigo-100 bg-white lg:col-span-2 space-y-6 shadow-xl shadow-indigo-500/5">
+          <div className="flex justify-between items-center pb-3 border-b border-indigo-50">
+            <div>
+              <h3 className="font-extrabold text-base text-indigo-950">Weekly Study Activity</h3>
+              <p className="text-xs text-indigo-600/80 font-medium">Track your dedicated daily learning hours</p>
+            </div>
+            <span className="text-[10px] font-mono font-bold bg-indigo-50 text-indigo-600 px-3 py-1 rounded-full border border-indigo-100">Updated Live</span>
           </div>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={weeklyData}>
                 <defs>
                   <linearGradient id="colorHours" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#0EA5E9" stopOpacity={0.35}/>
-                    <stop offset="95%" stopColor="#0EA5E9" stopOpacity={0}/>
+                    <stop offset="5%" stopColor="#6366F1" stopOpacity={0.35} />
+                    <stop offset="95%" stopColor="#8B5CF6" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <XAxis dataKey="day" stroke="#475569" fontSize={10} tickLine={false} axisLine={false} />
-                <YAxis stroke="#475569" fontSize={10} tickLine={false} axisLine={false} />
-                <Tooltip contentStyle={{ backgroundColor: '#020617', borderColor: '#1e293b', borderRadius: '14px', color: '#fff', fontSize: '11px' }} />
-                <Area type="monotone" dataKey="hours" stroke="#0EA5E9" strokeWidth={3} fillOpacity={1} fill="url(#colorHours)" />
+                <XAxis dataKey="day" stroke="#6366f1" fontSize={11} tickLine={false} axisLine={false} />
+                <YAxis stroke="#6366f1" fontSize={11} tickLine={false} axisLine={false} />
+                <Tooltip contentStyle={{ backgroundColor: '#1e1b4b', borderColor: '#4338ca', borderRadius: '16px', color: '#fff', fontSize: '12px', boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.15)' }} />
+                <Area type="monotone" dataKey="hours" stroke="#6366F1" strokeWidth={3.5} fillOpacity={1} fill="url(#colorHours)" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
         </div>
 
         {/* AI Recommendations */}
-        <div className="p-6 rounded-[28px] border border-slate-800/80 bg-slate-950/60 backdrop-blur-md space-y-6 shadow-xl">
-          <h3 className="font-bold text-sm text-slate-200 flex items-center gap-2 pb-2 border-b border-slate-900">
-            <Brain className="w-5 h-5 text-sky-400" /> AI Recommendations
-          </h3>
+        <div className="p-6 sm:p-7 rounded-[32px] border border-indigo-100 bg-white space-y-6 shadow-xl shadow-indigo-500/5">
+          <div className="flex items-center gap-2 pb-3 border-b border-indigo-50">
+            <Brain className="w-5 h-5 text-purple-600" />
+            <h3 className="font-extrabold text-base text-indigo-950">AI Recommendations</h3>
+          </div>
+          
           <div className="space-y-3.5">
             {counts.pdfs === 0 && counts.videos === 0 ? (
-              <div className="text-xs text-slate-500 font-light leading-relaxed text-center py-12">
-                Upload a PDF or video to unlock study recommendations!
+              <div className="text-xs text-indigo-600/80 font-medium leading-relaxed text-center py-12">
+                Upload a PDF or video to unlock smart study recommendations!
               </div>
             ) : (
               [
-                { title: 'Revise OOP Concepts', desc: 'Based on your recent C++ code explanation request.' },
-                { title: 'Take DSA Quiz', desc: 'Test your understanding on Stack and Queue nodes.' },
-                { title: 'Upcoming Exam Target', desc: 'Daily study goal of 60 minutes is due today.' }
+                { tag: 'OOP', title: 'Revise OOP Concepts', desc: 'Based on your recent C++ code explanation request.' },
+                { tag: 'DSA', title: 'Take DSA Quiz', desc: 'Test your understanding on Stack and Queue nodes.' },
+                { tag: 'TARGET', title: 'Upcoming Exam Target', desc: 'Daily study goal of 60 minutes is due today.' }
               ].map((rec, i) => (
-                <div key={i} className="p-4 rounded-xl border border-slate-900 bg-slate-950/50 hover:bg-slate-900/40 space-y-1 hover:border-sky-500/30 transition-all duration-300 group cursor-pointer shadow-sm">
-                  <div className="flex justify-between items-start">
-                    <h4 className="text-xs font-bold text-slate-300 group-hover:text-sky-400 transition-colors">{rec.title}</h4>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-sky-400 transition-colors" />
+                <div key={i} className="p-4 rounded-2xl border border-indigo-100 bg-indigo-50/30 hover:border-indigo-300 hover:bg-indigo-50/70 hover:shadow-xs transition-all duration-300 group cursor-pointer space-y-1.5">
+                  <div className="flex justify-between items-center">
+                    <span className="text-[9px] font-black tracking-widest uppercase bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-md">{rec.tag}</span>
+                    <ArrowUpRight className="w-4 h-4 text-indigo-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                   </div>
-                  <p className="text-[10px] text-slate-500 font-light leading-relaxed">{rec.desc}</p>
+                  <h4 className="text-xs font-bold text-indigo-950 group-hover:text-indigo-600 transition-colors">{rec.title}</h4>
+                  <p className="text-[11px] text-slate-600 font-normal leading-relaxed">{rec.desc}</p>
                 </div>
               ))
             )}
